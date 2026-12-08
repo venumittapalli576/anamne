@@ -4,6 +4,17 @@ All notable changes to ANAMNE are documented here.
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **`ANAMNE_DATA_DIR` now works.** `.env.example` documented
+  `ANAMNE_DATA_DIR`, but the settings only read `DATA_DIR`, so the
+  documented setting was silently ignored and data went to `~/.anamne/`.
+  Both names are now accepted; `ANAMNE_DATA_DIR` wins if both are set.
+
+---
+
 ## [1.2.0] — 2026-05-28
 
 Reproducible retrieval benchmark. A memory layer's whole job is finding the

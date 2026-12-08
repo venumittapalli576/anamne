@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Literal
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,7 +22,8 @@ class Settings(BaseSettings):
       ANTHROPIC_API_KEY  — Claude API key (best quality)
       GEMINI_API_KEY     — Gemini API key (free tier available)
       MODEL              — explicit model override
-      DATA_DIR           — where to store the knowledge base
+      ANAMNE_DATA_DIR    — where to store the knowledge base (DATA_DIR also
+                           works, for compatibility; ANAMNE_DATA_DIR wins)
     """
 
     model_config = SettingsConfigDict(
@@ -34,7 +36,12 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     gemini_api_key: str = ""
     model: str = ""  # if blank, picked automatically based on available keys
-    data_dir: Path = Path.home() / ".anamne"
+    data_dir: Path = Field(
+        default=Path.home() / ".anamne",
+        # .env.example documents ANAMNE_DATA_DIR; earlier releases only read
+        # DATA_DIR, so keep accepting it. First match wins.
+        validation_alias=AliasChoices("ANAMNE_DATA_DIR", "DATA_DIR", "data_dir"),
+    )
     mcp_host: str = "127.0.0.1"
     mcp_port: int = 8765
 
