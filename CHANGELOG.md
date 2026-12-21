@@ -12,6 +12,10 @@ All notable changes to ANAMNE are documented here.
   `ANAMNE_DATA_DIR`, but the settings only read `DATA_DIR`, so the
   documented setting was silently ignored and data went to `~/.anamne/`.
   Both names are now accepted; `ANAMNE_DATA_DIR` wins if both are set.
+- **Tests and installs work again with tokenizers 1.0.** tokenizers 1.0.0
+  removed `enable_truncation`, which chromadb's default embedding model
+  still calls, so every test run failed. `tokenizers` is now pinned below
+  1.0 until chromadb catches up.
 
 ---
 
