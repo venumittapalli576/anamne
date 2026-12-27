@@ -85,15 +85,6 @@ Data lives in `~/.anamne/` by default. Set `DATA_DIR=/some/path` to keep a
 separate store (handy for trying it out). `anamne doctor` checks the
 install, key and store in one go.
 
-> **Version note:** PyPI currently has **v1.1.0**. This README describes
-> **v1.2.0** (in this repo), which adds `anamne bench` and a 22nd MCP tool,
-> `benchmark_recall`. Until v1.2.0 is on PyPI, install from source to get them:
->
-> ```bash
-> git clone https://github.com/venumittapalli576/anamne
-> cd anamne && pip install -e ".[dev]"
-> ```
-
 ---
 
 ## Demo

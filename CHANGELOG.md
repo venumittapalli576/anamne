@@ -6,20 +6,9 @@ All notable changes to ANAMNE are documented here.
 
 ## [Unreleased]
 
-### Fixed
-
-- **`ANAMNE_DATA_DIR` now works.** `.env.example` documented
-  `ANAMNE_DATA_DIR`, but the settings only read `DATA_DIR`, so the
-  documented setting was silently ignored and data went to `~/.anamne/`.
-  Both names are now accepted; `ANAMNE_DATA_DIR` wins if both are set.
-- **Tests and installs work again with tokenizers 1.0.** tokenizers 1.0.0
-  removed `enable_truncation`, which chromadb's default embedding model
-  still calls, so every test run failed. `tokenizers` is now pinned below
-  1.0 until chromadb catches up.
-
 ---
 
-## [1.2.0] — 2026-05-28
+## [1.2.0] — 2026-12-27
 
 Reproducible retrieval benchmark. A memory layer's whole job is finding the
 right memory — this release lets anyone prove ANAMNE does, fully local, no
@@ -63,6 +52,17 @@ questions, not keyword echoes — which is exactly why embeddings matter.
   working after the benchmark closes its own client (the in-process
   `benchmark_recall` path).
 - Full test suite passing.
+
+### Fixed
+
+- **`ANAMNE_DATA_DIR` now works.** `.env.example` documented
+  `ANAMNE_DATA_DIR`, but the settings only read `DATA_DIR`, so the
+  documented setting was silently ignored and data went to `~/.anamne/`.
+  Both names are now accepted; `ANAMNE_DATA_DIR` wins if both are set.
+- **Tests and installs work again with tokenizers 1.0.** tokenizers 1.0.0
+  removed `enable_truncation`, which chromadb's default embedding model
+  still calls, so every test run failed. `tokenizers` is now pinned below
+  1.0 until chromadb catches up.
 
 ---
 
